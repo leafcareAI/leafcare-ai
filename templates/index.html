@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plant Disease Detector</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#e8f5e9;
+    text-align:center;
+    padding:50px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:500px;
+    margin:auto;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+button{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌿 Plant Disease Detector</h1>
+
+<p>Upload a plant image</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <h3>📸 Upload or Scan a Leaf</h3>
+
+    <input type="file" name="image" accept="image/*">
+    <br><br>
+
+    <button type="button" onclick="openCamera()">
+        📷 Open Camera
+    </button>
+
+    <br><br>
+
+    <button type="submit">
+        🔍 Detect Disease
+    </button>
+
+}</form>
+
+<video id="video" width="400" autoplay></video>
+
+<script>
+function openCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(function(stream) {
+        document.getElementById("video").srcObject = stream;
+    })
+    .catch(function(error) {
+        alert("Camera access denied or not available.");
+    });
+}
+</script></div>
+
+</body>
+</html>
